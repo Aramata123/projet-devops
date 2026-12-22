@@ -18,7 +18,7 @@ jobs:
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$IMAGE" .
           test "$(docker run --rm "$IMAGE" id -u)" = 10001
           docker run -d --name tp-devops-validation -p 127.0.0.1:5000:5000 "$IMAGE"
-          test "$(curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5000/health)" = OK
+          test "$(curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:5000/health)" = OK
       - name: Publier l'image vérifiée
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
